@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Gifts</title>
+    <!-- Подключаем Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключаем шрифт Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <!-- === НОВОЕ: ПОДКЛЮЧАЕМ SWIPER.JS (ДЛЯ 3D КАРУСЕЛИ) === -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <style>
+        /* Базовые стили */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Запрещаем прокрутку body, т.к. карусель может ее вызывать */
+            overflow: hidden; 
+            
+            /* НОВЫЕ СТИЛИ ФОНА: устанавливаем новое изображение */
+            background-image: url('https://i.ibb.co/v4QsMBxJ/photo-output.jpg'); /* Используем новый URL */
+            background-size: cover; /* Растягивает изображение на весь экран */
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: #fff; /* Fallback color */
+        }
+        
+        /* УДАЛЯЕМ темный оверлей, чтобы фон не затемнялся */
+        /*
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4); 
+            z-index: -1;
+        }
+        */
+
+        /* === ИЗМЕНЕНО: СТИЛИ ДЛЯ КАРУСЕЛИ === */
+        
+        .swiper-container {
+            width: 100%;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .swiper-slide {
+            background-position: center;
+            background-size: cover;
+            width: 300px; /* Ширина слайда */
+            height: 225px; /* h-48 из tailwind это 12rem (192px), h-64 = 256px. Возьмем что-то среднее */
+            
+            /* Слайд - это контейнер, картинка будет внутри */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scroll-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Это свойство покажет картинку целиком */
+            border-radius: 12px;
+            
+            /* Плавная анимация для всех эффектов */
+            transition: box-shadow 0.4s ease, transform 0.4s ease, border 0.4s ease, filter 0.4s ease, opacity 0.4s ease;
+
+            /* ПО УМОЛЧАНИЮ (когда не в центре):
+              Картинки размыты и полупрозрачны
+            */
+            filter: blur(4px);
+            opacity: 0.6;
+        }
+        
+        /* СТИЛИ ДЛЯ АКТИВНОГО СЛАЙДА (в центре):
+          Убираем размытие, делаем 100% непрозрачным
+        */
+        .swiper-slide-active .scroll-image {
+            filter: blur(0px);
+            opacity: 1;
+            /* Немного увеличим для акцента */
+            transform: scale(1.03); 
+        }
+
+
+        /* Стили для частичек салюта (конфетти) - БЕЗ ИЗМЕНЕНИЙ */
+        .confetti-particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            /* Анимация будет добавлена через JS */
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-hidden relative">
+
+    <!-- Контейнер для салюта (поверх всего) -->
+    <div id="confetti-container" class="absolute inset-0 w-full h-full pointer-events-none z-50 overflow-hidden"></div>
+
+    <!-- 
+      === НОВАЯ СТРУКТУРА HTML ДЛЯ 3D КАРУСЕЛИ (SWIPER) ===
+    -->
+    <div class="swiper-container mySwiper">
+        <div class="swiper-wrapper">
+            <!-- 
+              Каждая картинка теперь обернута в 'swiper-slide' 
+              Класс 'scroll-image' теперь у самой картинки <img>
+            -->
+            <div class="swiper-slide">
+                <img src="https://i.ibb.co/JRzTXdxp/photo-output.png" alt="Gift 1" class="scroll-image">
+            </div>
+            <div class="swiper-slide">
+                <img src="https://i.ibb.co/jP3H92pp/photo-output.png" alt="Gift 2" class="scroll-image">
+            </div>
+            <div class="swiper-slide">
+                <img src="https://i.ibb.co/q3G9Xrbv/photo-output.png" alt="Gift 3" class="scroll-image">
+            </div>
+            <div class="swiper-slide">
+                <img src="https://i.ibb.co/mrdP9J77/photo-output.png" alt="Gift 4" class="scroll-image">
+            </div>
+            <div class="swiper-slide">
+                <img src="https://i.ibb.co/YF3hYn33/photo-output.png" alt="Gift 5" class="scroll-image">
+            </div>
+            <div class="swiper-slide">
+                <img src="https://i.ibb.co/wrcFsYC9/photo-output.png" alt="Gift 6" class="scroll-image">
+            </div>
+            <div class="swiper-slide">
+                <img src="https://i.ibb.co/GfrSpwxL/photo-output.png" alt="Gift 7" class="scroll-image">
+            </div>
+            <div class="swiper-slide">
+                <img src="https://i.ibb.co/c54nYvn/photo-output.png" alt="Gift 8" class="scroll-image">
+            </div>
+            <div class="swiper-slide">
+                <img src="https://i.ibb.co/ccWzcDjQ/photo-output.png" alt="Gift 9" class="scroll-image">
+            </div>
+            <div class="swiper-slide">
+                <img src="https://i.ibb.co/jP3V4zT6/photo-output.png" alt="Gift 10" class="scroll-image">
+            </div>
+        </div>
+    </div>
+
+    <!-- Контейнер для текста (в центре) - МЕНЯЕМ ЦВЕТ ТЕКСТА НА ЧЕРНЫЙ -->
+    <div class="text-center px-6">
+        <h1 class="text-4xl font-extrabold text-gray-900">
+            Get live Gifts
+        </h1>
+        <p class="text-lg text-gray-700 mt-4 max-w-md mx-auto">
+            Go LIVE to start receiving Gifts from your viewers and get funded through your content.
+        </p>
+    </div>
+
+    <!-- Контейнер для кнопки (внизу) - БЕЗ ИЗМЕНЕНИЙ -->
+    <div class="w-full flex justify-center p-6 pb-12">
+        <button id="ok-button" class="w-full max-w-md bg-pink-600 text-white text-xl font-bold py-4 px-12 rounded-full shadow-lg hover:bg-pink-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-opacity-50">
+            OK
+        </button>
+    </div>
+
+
+    <script>
+        // === НОВАЯ ЛОГИКА: ИНИЦИАЛИЗАЦИЯ 3D КАРУСЕЛИ (SWIPER) ===
+        // Старый код для прокрутки полностью удален
+
+        var swiper = new Swiper(".mySwiper", {
+            effect: "coverflow", // Включаем эффект "Coverflow"
+            grabCursor: true,    // Курсор "рука" при наведении
+            centeredSlides: true, // Активный слайд всегда в центре
+            slidesPerView: "auto", // Автоматически определять кол-во слайдов
+            loop: true,          // Бесконечная прокрутка "по кругу"
+            
+            // Настройки самого эффекта
+            coverflowEffect: {
+                rotate: 50,     // Угол поворота боковых слайдов
+                stretch: 0,     // Растяжение (не нужно)
+                depth: 100,     // Глубина (расстояние по Z)
+                modifier: 1,    // Модификатор эффекта
+                slideShadows: false, // УБИРАЕМ ТЕНИ
+            },
+            
+            // Эта опция делает то, что вы просили:
+            // Клик по любому слайду = он плавно встает в центр
+            slideToClickedSlide: true, 
+        });
+
+
+        // === ЛОГИКА ДЛЯ САЛЮТА (КОНФЕТТИ) - БЕЗ ИЗМЕНЕНИЙ ===
+
+        const okButton = document.getElementById('ok-button');
+        const confettiContainer = document.getElementById('confetti-container');
+        const colors = ['#e60073', '#ff00a1', '#ffc400', '#00eaff', '#00ffc8'];
+
+        // Добавляем обработчик клика на кнопку "ОК"
+        okButton.addEventListener('click', (e) => {
+            // Получаем координаты кнопки, чтобы салют "вылетал" из нее
+            const rect = okButton.getBoundingClientRect();
+            const startX = rect.left + rect.width / 2;
+            const startY = rect.top + rect.height / 2;
+            
+            // Создаем 250 частичек
+            for (let i = 0; i < 250; i++) {
+                createConfettiParticle(startX, startY);
+            }
+        });
+
+        function createConfettiParticle(startX, startY) {
+            const particle = document.createElement('div');
+            particle.classList.add('confetti-particle');
+            
+            // Случайный цвет
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.backgroundColor = color;
+            
+            // Начальная позиция
+            particle.style.left = `${startX}px`;
+            particle.style.top = `${startY}px`;
+            
+            confettiContainer.appendChild(particle);
+
+            // Случайные параметры для анимации "взрыва"
+            const angle = Math.random() * Math.PI * 2; // Случайный угол
+            const velocity = 200 + Math.random() * 300; // Случайная сила "взрыва"
+            const endX = Math.cos(angle) * velocity;
+            const endY = -150 + Math.sin(angle) * velocity; // Движение вверх (против гравитации)
+            const rotate = Math.random() * 720 - 360; // Случайное вращение
+            const duration = 1500 + Math.random() * 1000; // Случайная длительность
+
+            // Анимируем частичку с помощью Web Animations API
+            particle.animate([
+                { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 }, // Начало
+                { transform: `translate(${endX}px, ${endY}px) rotate(${rotate}deg)`, opacity: 0 } // Конец
+            ], {
+                duration: duration,
+                easing: 'cubic-bezier(0.17, 0.84, 0.44, 1)', // Плавное затухание
+                fill: 'forwards'
+            }).onfinish = () => {
+                // Убираем частичку из DOM после завершения анимации
+                particle.remove();
+            };
+        }
+    </script>
+
+</body>
+</html>
